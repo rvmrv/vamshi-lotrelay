@@ -1,0 +1,32 @@
+name: Verify project
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '19 7 * * *'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: npm audit --audit-level=high
+      - run: npm test
+      - name: Verify public app and response headers
+        if: github.event_name != 'pull_request'
+        run: |
+          curl -fsS --max-time 25 --retry 2 -D headers -o page 'https://vamshi-lotrelay.vercel.app/'
+          grep -Fq 'LotRelay' page
+          grep -iq "frame-ancestors 'none'" headers
+          grep -iq 'x-content-type-options: nosniff' headers
+

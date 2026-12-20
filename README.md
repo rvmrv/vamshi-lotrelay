@@ -27,3 +27,7 @@ Recorded handovers are claims by simulated actors. Physical custody needs separa
 ## Practical walkthrough
 
 Register a batch, cancel an offer, then complete both handovers. Track another reference to compare batches. Each handover has a unique offer number. A cancelled or accepted receipt cannot be reused to take custody. Export the event log as JSON before resetting the session.
+
+## Continuous checks
+
+[Verification runs](https://github.com/rvmrv/vamshi-lotrelay/actions/workflows/verify.yml) test this repository on changes and check the public deployment daily.
