@@ -12,7 +12,9 @@ const forms={
 };
 let app,busy=false,activeBatch='';
 const show=(...ids)=>{for(const el of panel.querySelectorAll('button'))el.hidden=!ids.includes(el.id)};
+function describe(args){return ['Registered','Offered','Cancelled','Accepted'][args[2]]+' · '+['Producer','Carrier','Shop'][actors.indexOf(args[3])]+' · '+args[0].slice(0,10)+'…'}
 function log(){
+ $('download').disabled=!app.history.length;
  const rows=app.history.slice(-25).reverse().map(({name,args,gas},i)=>{
   const div=document.createElement('div'),b=document.createElement('b'),p=document.createElement('p');
   b.textContent='#'+(app.history.length-i)+'  '+name+' · '+gas+' gas';
@@ -21,7 +23,8 @@ function log(){
     if(a>=0)return x.slice(0,6)+'…'+x.slice(-4);
     return String(x).length>18?x.slice(0,8)+'…'+x.slice(-6):x;
   }).join(' / ');
-  div.append(b,p);return div;
+  const detail=document.createElement('p');detail.textContent=describe(args);
+  div.append(detail,b,p);return div;
  });
  $('log').replaceChildren(...rows.length?rows:['Contract ready. No events yet.']);
 }
@@ -73,3 +76,9 @@ async function render(){
 }
 bind('restart',reset);
 perform(reset);
+function download(data){
+ const a=document.createElement('a');
+ const url=URL.createObjectURL(new Blob([JSON.stringify(data,(_,v)=>typeof v==='bigint'?String(v):v,2)],{type:'application/json'}));
+ a.href=url;a.download='vamshi-lotrelay-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
+}
+$('download').onclick=()=>download({project:'LotRelay',network:'Local VM',events:app.history.map(e=>({...e,description:describe(e.args)}))});

@@ -56,3 +56,5 @@ footer{margin:52px auto 0;padding:24px 0;border-top:1px solid var(--line)}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 
 .hero h1{font-size:clamp(36px,6vw,72px)} .hero{padding:18px 0 28px} .hero p{max-width:800px} .logo{font-size:17px} .line{flex-wrap:wrap}
+
+.guide{background:white;padding:16px 20px;border:1px solid var(--line);border-radius:14px;margin-bottom:18px}.guide summary{cursor:pointer;font-weight:650}.guide p{margin-top:12px;max-width:78ch}#log p:first-child{color:#fff;font:600 16px/1.5 system-ui,sans-serif}#log b{color:#b9ddd3;font-weight:400;font-size:12px}#log div+div{border-top:1px solid #ffffff38}#download{margin-top:18px;border:1px solid #ffffff78}#download:disabled{opacity:.6;cursor:default}.hero{position:relative}.hero:after{content:'';width:13%;height:65%;position:absolute;top:10%;right:1%;background:repeating-linear-gradient(90deg, var(--ink) 0 4px,transparent 4px 11px);border-radius:4% 50%;opacity:.85}@media(max-width:1090px){.hero:after{display:none}}.hero p{max-width:min(780px,100%)}
