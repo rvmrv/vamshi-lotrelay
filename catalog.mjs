@@ -1,0 +1,1 @@
+export const catalog=[["custody","Custody","Supply chain tracking","Trace a batch from producer to shop with a two-step handover at each stop.","Recorded handovers are claims by simulated actors. Physical custody needs separate checks."]];
